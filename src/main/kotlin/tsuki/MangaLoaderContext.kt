@@ -81,6 +81,48 @@ public abstract class MangaLoaderContext {
 
 	/**
 	 * Load [url] in a WebView and collect requests matching [config]
+	 *
+	 * @param url page url to load
+	 * @param config interception options (timeout, request limit, url filter, optional script)
+	 * @return captured requests in order
+	 *
+	 * ### Example Usage:
+	 * ```kotlin
+	 * val requests = context.interceptWebViewRequests(
+	 *     url = "https://example.com/chapter-1",
+	 *     config = InterceptionConfig(
+	 *         urlPattern = Regex("""https://api\.example\.com/chapters/\d+/pages"""),
+	 *         timeoutMs = 15_000L,
+	 *         maxRequests = 1,
+	 *         blockImages = true,
+	 *     ),
+	 * )
+	 * val apiRequest = requests.firstOrNull()
+	 * ```
+	 *
+	 * With [InterceptionConfig.pageScript] to pass data back via a matched URL:
+	 * ```kotlin
+	 * val requests = context.interceptWebViewRequests(
+	 *     url = "https://example.com/chapter-1",
+	 *     config = InterceptionConfig(
+	 *         urlPattern = Regex("""^https://intercept\.local/result#data="""),
+	 *         pageScript = """
+	 *             const origParse = JSON.parse;
+	 *             JSON.parse = function(text) {
+	 *                 const data = origParse.apply(this, arguments);
+	 *                 if (data && data.pages) {
+	 *                     window.location.href = 'https://intercept.local/result#data=' + encodeURIComponent(text);
+	 *                 }
+	 *                 return data;
+	 *             };
+	 *         """.trimIndent(),
+	 *         maxRequests = 1,
+	 *         blockImages = true,
+	 *         injectOnStart = true,
+	 *     ),
+	 * )
+	 * val encoded = requests.firstOrNull()?.url?.substringAfter("#data=", "")
+	 * ```
 	 */
 	public open suspend fun interceptWebViewRequests(
 		url: String,
