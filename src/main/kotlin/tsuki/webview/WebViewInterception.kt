@@ -1,5 +1,8 @@
 package tsuki.webview
 
+import okhttp3.Headers
+import tsuki.network.UserAgents
+
 /**
  * Request captured during [tsuki.MangaLoaderContext.interceptWebViewRequests].
  *
@@ -11,32 +14,32 @@ package tsuki.webview
 public data class InterceptedRequest(
 	public val url: String,
 	public val method: String,
-	public val headers: Map<String, String>,
+	public val headers: Headers,
 	public val timestamp: Long,
 )
 
 /**
  * Configuration for [tsuki.MangaLoaderContext.interceptWebViewRequests].
  *
- * @property timeoutMs max time in milliseconds before stopping interception
+ * @property timeout max time in milliseconds before stopping interception
  * @property maxRequests max number of matching requests to collect
  * @property urlPattern optional regex to filter requests by url, or `null` to collect all
- * @property pageScript optional JavaScript injected into the page
+ * @property script optional JavaScript injected into the page
  * @property blockImages block image loading in the WebView
- * @property injectOnStart inject [pageScript] on page start (`true`) or finish (`false`)
- * @property userAgent optional custom User-Agent for the WebView
+ * @property onStart inject [script] on page start (`true`) or finish (`false`)
+ * @property userAgent User-Agent for the WebView
  */
 public data class InterceptionConfig(
-	public val timeoutMs: Long = 30_000L,
+	public val timeout: Long = 30_000L,
 	public val maxRequests: Int = 100,
 	public val urlPattern: Regex? = null,
-	public val pageScript: String? = null,
+	public val script: String? = null,
 	public val blockImages: Boolean = false,
-	public val injectOnStart: Boolean = true,
-	public val userAgent: String? = null,
+	public val onStart: Boolean = true,
+	public val userAgent: String = UserAgents.CHROME_MOBILE,
 ) {
 	init {
-		require(timeoutMs > 0L) { "timeoutMs must be positive" }
+		require(timeout > 0L) { "timeout must be positive" }
 		require(maxRequests > 0) { "maxRequests must be positive" }
 	}
 }
