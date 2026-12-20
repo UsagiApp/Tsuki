@@ -3,7 +3,7 @@ package tsuki.network
 public object UserAgents {
 
 	public const val CHROME_MOBILE: String =
-		"Mozilla/5.0 (Linux; Android 17) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.80 Mobile Safari/537.36"
+		"Mozilla/5.0 (Linux; Android 17) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36"
 
 	public const val FIREFOX_MOBILE: String =
 		"Mozilla/5.0 (Android 17; Mobile; LG-M255; rv:162.0) Gecko/162.0 Firefox/162.0"
@@ -11,12 +11,12 @@ public object UserAgents {
 	/* Fallback: Set Linux as default for "DESKTOP" User-Agent */
 
 	public const val CHROME_DESKTOP: String =
-		"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.80 Safari/537.36"
+		"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Safari/537.36"
 
 	public const val FIREFOX_DESKTOP: String = "Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0"
 
 	public const val CHROME_WINDOWS: String =
-		"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.80 Safari/537.36"
+		"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Safari/537.36"
 
 	public const val FIREFOX_WINDOWS: String =
 		"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
