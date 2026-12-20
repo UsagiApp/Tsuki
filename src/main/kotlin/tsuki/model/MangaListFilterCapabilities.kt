@@ -53,4 +53,11 @@ public data class MangaListFilterCapabilities @InternalParsersApi constructor(
 	 * @see [MangaListFilter.author]
 	 */
 	val isAuthorSearchSupported: Boolean = false,
+
+	/**
+	 * Whether parser supports syncing history and favourites.
+	 * @see [tsuki.MangaParserAuthProvider.getHistoryList]
+	 * @see [tsuki.MangaParserAuthProvider.getFavouritesList]
+	 */
+	val isSyncSupported: Boolean = false,
 )

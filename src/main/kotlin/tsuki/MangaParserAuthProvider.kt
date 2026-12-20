@@ -1,4 +1,8 @@
+@file:Suppress("RedundantVisibilityModifier")
+
 package tsuki
+
+import tsuki.model.Manga
 
 public interface MangaParserAuthProvider {
 
@@ -19,4 +23,16 @@ public interface MangaParserAuthProvider {
 	 * Backward-compatible for parsers that implemented this.
 	 */
 	public suspend fun getUsername(): String? = null
+
+	/**
+	 * Get history list of authorized user.
+	 * Backward-compatible for parsers that implemented this.
+	 */
+	public suspend fun getHistoryList(page: Int = 1): List<Manga> = emptyList()
+
+	/**
+	 * Get favourites list of authorized user.
+	 * Backward-compatible for parsers that implemented this.
+	 */
+	public suspend fun getFavouritesList(page: Int = 1): List<Manga> = emptyList()
 }
