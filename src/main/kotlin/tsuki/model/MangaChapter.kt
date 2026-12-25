@@ -1,7 +1,11 @@
+@file:Suppress("unused", "RedundantVisibilityModifier")
+
 package tsuki.model
 
 import tsuki.util.formatSimple
+import tsuki.util.generateUid
 import tsuki.util.ifNullOrEmpty
+import tsuki.util.nullIfEmpty
 
 public data class MangaChapter(
 	/**
@@ -41,6 +45,39 @@ public data class MangaChapter(
 	@JvmField public val branch: String?,
 	@JvmField public val source: MangaSource,
 ) {
+
+	@Deprecated("Use other constructor")
+	public constructor(
+		/**
+		 * User-readable name of chapter if provided by parser or null instead
+		 * Do not pass manga title or chapter number here
+		 */
+		title: String?,
+		/**
+		 * Chapter number starting from 1, 0 if unknown
+		 */
+		number: Float,
+		/**
+		 * Relative url to chapter (**without** a domain) or any other uri.
+		 * Used principally in parsers
+		 */
+		url: String,
+		/**
+		 * Relative url to manga (**without** a domain) or any other uri.
+		 * Used principally in parsers
+		 */
+		source: MangaSource,
+	) : this(
+		id = generateUid(source, url),
+		title = title?.nullIfEmpty(),
+		number = number,
+		volume = 0,
+		url = url,
+		scanlator = null,
+		uploadDate = 0L,
+		branch = null,
+		source = source,
+	)
 
 	@Deprecated("Use title instead", ReplaceWith("title"))
 	val name: String

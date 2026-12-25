@@ -1,7 +1,10 @@
+@file:Suppress("unused", "RedundantVisibilityModifier")
+
 package tsuki.model
 
 import androidx.collection.ArrayMap
 import tsuki.util.findById
+import tsuki.util.generateUid
 import tsuki.util.nullIfEmpty
 
 public data class Manga(
@@ -151,6 +154,48 @@ public data class Manga(
 		authors = setOfNotNull(author),
 		largeCoverUrl = largeCoverUrl?.nullIfEmpty(),
 		description = description?.nullIfEmpty(),
+		chapters = chapters,
+		source = source,
+	)
+
+	@Deprecated("Use other constructor")
+	public constructor(
+		/**
+		 * Manga title, human-readable
+		 */
+		title: String,
+		/**
+		 * Relative url to manga (**without** a domain) or any other uri.
+		 * Used principally in parsers
+		 */
+		url: String,
+		/**
+		 * Absolute link to the cover
+		 * @see largeCoverUrl
+		 */
+		coverUrl: String? = null,
+		/**
+		 * List of chapters
+		 */
+		chapters: List<MangaChapter>? = null,
+		/**
+		 * Manga source
+		 */
+		source: MangaSource,
+	) : this(
+		id = generateUid(source, url),
+		title = title,
+		altTitles = emptySet(),
+		url = url,
+		publicUrl = url,
+		rating = RATING_UNKNOWN,
+		contentRating = null,
+		coverUrl = coverUrl?.nullIfEmpty(),
+		tags = emptySet(),
+		state = null,
+		authors = emptySet(),
+		largeCoverUrl = null,
+		description = null,
 		chapters = chapters,
 		source = source,
 	)
