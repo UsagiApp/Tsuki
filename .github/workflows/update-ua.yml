@@ -57,10 +57,10 @@ jobs:
       - name: Commit & Push changes 🚀
         uses: peter-evans/create-pull-request@v7
         with:
-          base: master
+          base: devel
           branch: feat/update-ua
           delete-branch: true
           add-paths: ${{ env.FILE }}
           commit-message: ${{ env.MESSAGE }}
           title: ${{ env.MESSAGE }}
-          body: Automatic daily updates from https://useragents.me/api by [this GitHub workflow](https://github.com/UsagiApp/Tsuki/blob/master/.github/workflows/update-ua.yml)
+          body: Automatic daily updates from https://useragents.me/api by [this GitHub workflow](https://github.com/UsagiApp/Tsuki/blob/devel/.github/workflows/update-ua.yml)
