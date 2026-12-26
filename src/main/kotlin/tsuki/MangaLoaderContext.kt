@@ -9,6 +9,8 @@ import tsuki.bitmap.Bitmap
 import tsuki.config.MangaSourceConfig
 import tsuki.model.MangaSource
 import tsuki.util.LinkResolver
+import tsuki.webview.WebViewSession
+import tsuki.webview.WebViewSessionConfig
 import java.util.*
 
 public abstract class MangaLoaderContext {
@@ -76,4 +78,23 @@ public abstract class MangaLoaderContext {
 		width: Int,
 		height: Int,
 	): Bitmap
+
+	/**
+	 * Run [block] with a WebView of its own, which is closed when [block] ends, fails or is cancelled.
+	 *
+	 * Example:
+	 * ```kotlin
+	 * val token = context.withWebView {
+	 *     loadHtml("https://example.com/")
+	 *     evaluateJs("fetch('/token').then(r => r.text()).then(t => { window.token = t })")
+	 *     awaitJs("window.token")
+	 * }
+	 * ```
+	 * @throws java.net.SocketTimeoutException if [block] takes longer than [WebViewSessionConfig.timeout]
+	 * @throws UnsupportedOperationException if the app has no support for it
+	 */
+	public open suspend fun <T> withWebView(
+		config: WebViewSessionConfig = WebViewSessionConfig(),
+		block: suspend WebViewSession.() -> T,
+	): T = throw UnsupportedOperationException("WebView sessions are not supported")
 }
